@@ -35,16 +35,19 @@ Only 2 people? Move the Command section (pickups) from Part 2 into Part 1's file
 ## Pattern matrix
 | Pattern | Design problem | Participating classes | Usage scenario | Benefit / trade-off |
 |---|---|---|---|---|
-| Strategy | Every carrier prices differently | IPricingStrategy, WeightPricing, DistancePricing, FlatPricing, BasicCarrier | "Compare carrier prices" form | Easy to add rules / more small classes |
-| Adapter | Third-party API has different units and names | ICarrier, GlobalCourierApi, GlobalCourierAdapter | GlobalCourier appears in quotes like the others | Reuse code we cannot edit / one extra class |
+| Strategy | Every carrier prices differently | IPricingStrategy, WeightPricing, DistancePricing, FlatPricing, BasicCarrier | Price shown when a shipment is created; scenario 1 compares all strategies | Easy to add rules / more small classes |
+| Adapter | Third-party API has different units and names | ICarrier, GlobalCourierApi, GlobalCourierAdapter | GlobalCourier in the carrier list like the others | Reuse code we cannot edit / one extra class |
 | Factory Method | Do not hard-code which carrier class is created | CarrierCreator and 4 creators | Facade creates all carriers at start | New carrier = new creator / more classes |
-| Composite | Send one parcel or a bundle the same way | IParcelItem, Parcel, ParcelBundle | "Item 2" in New shipment makes a bundle | Same code for both / hard to limit what goes in a bundle |
+| Composite | Send one parcel or a bundle the same way | IParcelItem, Parcel, ParcelBundle | The demo bundle (Phone case + Charger) in the sample data | Same code for both / hard to limit what goes in a bundle |
 | Builder | A shipment has many parts and must be valid | ShipmentBuilder, Shipment | New shipment form | Clear steps and checks / longer code |
-| Command | Pickups need audit history and undo | IPickupCommand, 3 commands, PickupManager | Schedule / Move / Cancel pickup, "Undo" button | Log + undo / one class per action |
+| Command | Pickups need audit history and undo | IPickupCommand, 3 commands, PickupManager | Pickup / Cancel / "Undo last pickup action" buttons | Log + undo / one class per action |
 | Chain of Responsibility | Claims need different checks and approvers | ClaimHandler, Eligibility/AutoApprove/ManagerReview, Claim | Returns & claims form | Easy to add a step / hard to see the full path |
-| State | Rules depend on the delivery stage | ShipmentState + 7 state classes, Shipment | "Next stage" and "Report delay" buttons | No big if/else / many small classes |
-| Observer | Customer must hear about every update | IShipmentObserver, EmailNotifier, SmsNotifier, Shipment | Customer notifications box | Loose coupling / hard to trace who reacts |
+| State | Rules depend on the delivery stage | ShipmentState + 7 state classes, Shipment | "Next stage" and "Delay" buttons | No big if/else / many small classes |
+| Observer | Customer must hear about every update | IShipmentObserver, EmailNotifier, SmsNotifier, Shipment | Notifications box | Loose coupling / hard to trace who reacts |
 | Facade | GUI should not know the inner classes | ShippingFacade | Every button in the GUI | Simple GUI code / facade can grow big |
+
+## UML
+One small diagram per pattern (see the images): Part1_Strategy.png, Part1_Adapter.png, Part1_FactoryMethod.png, Part2_Composite.png, Part2_Builder.png, Part2_Command.png, Part2_ChainOfResponsibility.png, Part3_State.png, Part3_Observer.png, Part3_Facade.png.
 
 ## Rubric coverage
 Accounts, roles, address book: User, Role, Address, role checks in ShippingFacade. Carrier quotes: Part 1. Shipment, label, pickup: Part 2. Tracking, states, notifications: Part 3. Returns, claims, reports: Part 2 + ReportService. GUI: Gui.cs.
